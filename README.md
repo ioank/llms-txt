@@ -49,6 +49,7 @@ Upload the result to the root of your site, so it opens at `https://yoursite.com
 
 ## Limits
 
+- It reads the site's `robots.txt` first and skips anything it asks crawlers to leave alone (user agent `llms-txt`, or `*`).
 - Pages marked `noindex` are skipped.
 - Sections come from the first part of the URL path, so `/blog/...` becomes "Blog".
 - It does not render JavaScript. Pages that only fill in their title with JavaScript will show the raw URL.

@@ -24,3 +24,10 @@ test('builds grouped output', () => {
   assert.match(out, /^# Acme\n\n> We make things\.\n\n## Pages\n/);
   assert.match(out, /## Blog\n\n- \[\/blog\/a\]/);
 });
+
+test('robots rules filter pages', async () => {
+  const { parseRobots, rulesFor, isAllowed } = await import('../src/robots.js');
+  const rules = rulesFor(parseRobots('User-agent: *\nDisallow: /private/\n\nUser-agent: llms-txt\nDisallow: /drafts/'), 'llms-txt').rules;
+  assert.equal(isAllowed(rules, '/drafts/x'), false);
+  assert.equal(isAllowed(rules, '/private/x'), true);
+});
